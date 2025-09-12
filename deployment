@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'mymaven'
+    }
+
+    stages {
+        stage('Clone repo') {
+            steps{
+                git 'https://github.com/Jena-Jagannath-07/DevOpsCodeDemo.git'
+            }
+        }
+        stage('Build Code') {
+            steps {
+               sh 'mvn clean package'
+            }
+        }
+        stage('Deploy Code') {
+            steps{
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat-credentials', path: '', url: 'http://13.233.115.224:9090/')], contextPath: null, war: '**/*war'
+            }
+        }
