@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Clone repo') {
             steps{
-                git 'https://github.com/Jena-Jagannath-07/DevOpsCodeDemo.git'
+                git 'https://github.com/Jena-Jagannath-07/jenkins-assign.git'
             }
         }
         stage('Build Code') {
@@ -21,3 +21,5 @@ pipeline {
                 deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat-credentials', path: '', url: 'http://13.233.115.224:9090/')], contextPath: null, war: '**/*war'
             }
         }
+    }
+}
